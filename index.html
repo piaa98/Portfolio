@@ -12,7 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <title>María Pía Ittig | Análisis Funcional & Sistemas</title>
-    <link rel="stylesheet" href="./styles.css?v=e726a0d">
+    <link rel="stylesheet" href="./styles.css?v=20261211-final">
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js?v=20261211"></script>
   </head>
   <body>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -43,7 +44,7 @@
           <h1 id="hero-title" data-i18n-html="hero.title">Hola, soy<br><span>Pía.</span></h1>
           <p class="hero-role" data-i18n="hero.role">Estudiante de Ingeniería en Sistemas de Información · Análisis Funcional</p>
           <p class="hero-description" data-i18n="hero.desc">
-            Me especializo en relevar procesos, modelar requerimientos y diseñar soluciones
+            Me enfoco en relevar procesos, modelar requerimientos y diseñar soluciones
             centradas en el usuario. Combino herramientas de análisis funcional (BPMN, UML,
             casos de uso) con una sólida base técnica en desarrollo y automatización.
           </p>
@@ -147,7 +148,7 @@
                   <i></i><i></i><i></i>
                   <div class="browser-tabs" role="tablist">
                     <button type="button" class="b-tab active" data-tab="ppai-ux" data-i18n="ppai.tabUx">UX & Empatía</button>
-                    <button type="button" class="b-tab" data-tab="ppai-uml" data-i18n="ppai.tabUml">Patrón State</button>
+                    <button type="button" class="b-tab" data-tab="ppai-uml" data-i18n="ppai.tabUml">Diagrama UML</button>
                     <button type="button" class="b-tab" data-tab="ppai-sim"><span class="live-dot"></span><span data-i18n="ppai.tabSim">Simular Estados</span></button>
                   </div>
                 </div>
@@ -156,7 +157,7 @@
                 <div class="tab-panel active" id="tab-ppai-ux">
                   <div class="arch-flow">
                     <div class="ux-persona">
-                      <span class="ux-badge" data-i18n="ppai.personaRole">USUARIO · ANALISTA DE SISMOS</span>
+                      <span class="ux-badge" data-i18n="ppai.personaRole">USUARIO EJEMPLO (PERSONA) · ANALISTA DE SISMOS</span>
                       <p data-i18n="ppai.personaNeed">“Necesito revisar alertas bajo presión sin duplicar revisiones y dejando trazabilidad de cada decisión.”</p>
                     </div>
                     <div class="ux-journey">
@@ -178,24 +179,45 @@
 
                 <!-- Tab 2: Refactorización con Patrón State -->
                 <div class="tab-panel" id="tab-ppai-uml">
-                  <div class="arch-flow">
-                    <div class="arch-node">
-                      <span>CONTEXT · &lt;&lt;ENTIDAD&gt;&gt;</span>
-                      <strong>EventoSismico</strong>
-                      <small data-i18n="ppai.uml1">Delega transiciones en estadoActual · Cumple SRP y OCP</small>
+                  <div class="uml-preview">
+                    <div class="uml-preview-header">
+                      <span class="uml-preview-tag" data-i18n="ppai.previewStatePattern">&lt;&lt;patrón State · SOLID&gt;&gt;</span>
+                      <span class="uml-preview-meta">UML 2.5 · Clases & Secuencia</span>
                     </div>
-                    <div class="arch-arrow">↓</div>
-                    <div class="arch-node">
-                      <span>STATE · CLASE BASE</span>
-                      <strong>Estado → Autodetectado | Bloqueado | Rechazado</strong>
-                      <small data-i18n="ppai.uml2">Cada estado encapsula sus propias transiciones válidas</small>
+
+                    <div class="uml-preview-flow">
+                      <div class="uml-preview-node controller">
+                        <span>&lt;&lt;control&gt;&gt;</span>
+                        <strong>GestorRevision</strong>
+                        <small data-i18n="ppai.uml1">Coordina el caso de uso</small>
+                      </div>
+                      <span class="uml-preview-arrow" aria-hidden="true">→</span>
+                      <div class="uml-preview-node event">
+                        <span>&lt;&lt;entidad&gt;&gt;</span>
+                        <strong>EventoSismico</strong>
+                        <small data-i18n="ppai.previewEventDetail">Estado actual · Historial</small>
+                      </div>
+                      <span class="uml-preview-arrow" aria-hidden="true">→</span>
+                      <div class="uml-preview-node state">
+                        <span>&lt;&lt;abstract&gt;&gt;</span>
+                        <strong>Estado</strong>
+                        <small data-i18n="ppai.uml4">Transiciones válidas</small>
+                      </div>
                     </div>
-                    <div class="arch-arrow">↓</div>
-                    <div class="arch-node">
-                      <span>AUDITORÍA · TRAZABILIDAD</span>
-                      <strong>CambioEstado[]</strong>
-                      <small data-i18n="ppai.uml3">Registra fechaHoraInicio, fechaHoraFin y responsable</small>
+
+                    <div class="uml-preview-states">
+                      <strong data-i18n="ppai.uml5">Estados concretos:</strong>
+                      <span>Autodetectado</span>
+                      <span>BloqueadoEnRevision</span>
+                      <span>Confirmado</span>
+                      <span>Rechazado</span>
+                      <span>Anulado</span>
                     </div>
+
+                    <button type="button" class="uml-open-btn" id="open-ppai-diagrams">
+                      <span data-i18n="ppai.openDiagrams">Ver diagramas en detalle</span>
+                      <span aria-hidden="true">↗</span>
+                    </button>
                   </div>
                 </div>
 
@@ -512,7 +534,7 @@
           <h2 id="contact-title" data-i18n="contact.title">¿Hablamos?</h2>
           <p data-i18n="contact.desc">Estoy abierta a conversar sobre oportunidades, proyectos y nuevas formas de aprender.</p>
           <div class="contact-buttons">
-            <a class="button button-primary" href="#contacto" data-mail-link><span data-i18n="contact.btnMail">Enviarme un correo</span> <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mariapiaittig%40gmail.com" target="_blank" rel="noopener noreferrer" data-mail-link><span data-i18n="contact.btnMail">Enviarme un correo</span> <span aria-hidden="true">↗</span></a>
             <button type="button" class="button button-quiet copy-email-btn" id="copy-email" data-i18n="contact.btnCopy">Copiar correo</button>
           </div>
           <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" data-i18n="contact.toast">✓ Correo copiado al portapapeles</div>
@@ -523,6 +545,280 @@
         </div>
       </section>
     </main>
+
+    <dialog class="diagram-dialog" id="ppai-diagram-dialog" aria-labelledby="ppai-diagram-title">
+      <div class="diagram-dialog-shell">
+        <header class="diagram-dialog-header">
+          <div>
+            <p class="diagram-dialog-kicker" data-i18n="ppai.viewerKicker">PPAI · RED SÍSMICA · UML 2.5</p>
+            <h2 id="ppai-diagram-title" data-i18n="ppai.viewerTitle">Modelo del sistema</h2>
+            <p data-i18n="ppai.viewerIntro">Arquitectura orientada a objetos con patrón State y trazabilidad de estados.</p>
+          </div>
+          <button type="button" class="diagram-close" id="close-ppai-diagrams" data-i18n="ppai.closeDiagrams" data-i18n-aria-label="ppai.closeAria">Cerrar ✕</button>
+        </header>
+
+        <div class="diagram-tabs" role="tablist" data-i18n-aria-label="ppai.diagramTabsAria" aria-label="Diagramas PPAI">
+          <button type="button" class="diagram-tab active" id="diagram-tab-classes" role="tab" aria-selected="true" aria-controls="diagram-view-classes" data-diagram-view="classes" data-i18n="ppai.classDiagram">Diagrama de clases</button>
+          <button type="button" class="diagram-tab" id="diagram-tab-sequence" role="tab" aria-selected="false" aria-controls="diagram-view-sequence" tabindex="-1" data-diagram-view="sequence" data-i18n="ppai.sequenceDiagram">Diagrama de secuencia</button>
+        </div>
+
+        <!-- VISTA 1: DIAGRAMA DE CLASES -->
+        <section class="diagram-view active" id="diagram-view-classes" role="tabpanel" aria-labelledby="diagram-tab-classes">
+          <div class="diagram-canvas" tabindex="0" data-i18n-aria-label="ppai.diagramScrollAria" aria-label="Diagrama desplazable horizontalmente">
+            <svg class="diagram-svg class-diagram-svg" viewBox="0 0 1240 720" role="img" aria-labelledby="class-svg-title class-svg-desc">
+              <title id="class-svg-title" data-i18n="ppai.classSvgTitle">Diagrama de clases del sistema de revisión sísmica</title>
+              <desc id="class-svg-desc" data-i18n="ppai.classSvgDesc">GestorRevision coordina EventoSismico; cada evento conserva cambios de estado y delega las transiciones en Estado y sus subclases concretas.</desc>
+              <defs>
+                <marker id="uml-nav-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#6b4c7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </marker>
+                <marker id="uml-comp-diamond" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="12" markerHeight="8" orient="auto">
+                  <path d="M 0 5 L 8 1 L 16 5 L 8 9 Z" fill="#260d38" stroke="#260d38" stroke-width="1"></path>
+                </marker>
+                <marker id="uml-inherit-arrow" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto">
+                  <path d="M 1 1 L 12 7 L 1 13 Z" fill="#ffffff" stroke="#c8286b" stroke-width="1.8" stroke-linejoin="round"></path>
+                </marker>
+              </defs>
+
+              <!-- CONECTORES UML -->
+              <g class="diagram-connectors">
+                <!-- GestorRevision -> EventoSismico -->
+                <path d="M 325 185 H 445" marker-end="url(#uml-nav-arrow)"></path>
+                <rect x="342" y="164" width="84" height="18" rx="4" class="svg-label-bg"></rect>
+                <text x="384" y="177" text-anchor="middle" data-i18n="ppai.classRelCoordinates">coordina</text>
+                <text x="432" y="203" text-anchor="end" class="uml-mult">0..*</text>
+
+                <!-- EventoSismico ◆-> CambioEstado (Composición 1 a 1..*) -->
+                <path d="M 785 185 H 910" marker-start="url(#uml-comp-diamond)" marker-end="url(#uml-nav-arrow)"></path>
+                <text x="805" y="174" text-anchor="start" class="uml-mult">1</text>
+                <text x="896" y="174" text-anchor="end" class="uml-mult">1..*</text>
+                <rect x="812" y="193" width="72" height="18" rx="4" class="svg-label-bg"></rect>
+                <text x="848" y="205" text-anchor="middle">historial</text>
+
+                <!-- EventoSismico -> Estado (estadoActual) -->
+                <path d="M 615 335 V 425" marker-end="url(#uml-nav-arrow)"></path>
+                <rect x="625" y="368" width="104" height="19" rx="4" class="svg-label-bg"></rect>
+                <text x="677" y="381" text-anchor="middle" data-i18n="ppai.classRelState">estadoActual</text>
+                <text x="603" y="415" text-anchor="end" class="uml-mult">1</text>
+
+                <!-- Jerarquía de herencia desde las 5 subclases concretas hacia Estado -->
+                <path d="M 155 610 V 582 H 1087 V 610" class="uml-inherit-line"></path>
+                <path d="M 405 582 V 610" class="uml-inherit-line"></path>
+                <path d="M 650 582 V 610" class="uml-inherit-line"></path>
+                <path d="M 875 582 V 610" class="uml-inherit-line"></path>
+                <path d="M 615 582 V 555" marker-end="url(#uml-inherit-arrow)" class="uml-inherit-line"></path>
+              </g>
+
+              <!-- CLASE 1: GestorRevision -->
+              <g class="uml-box uml-control-box">
+                <rect x="45" y="80" width="280" height="225" rx="10"></rect>
+                <path class="uml-box-heading" d="M 55 80 H 315 Q 325 80 325 90 V 132 H 45 V 90 Q 45 80 55 80"></path>
+                <text class="uml-stereotype" x="185" y="103" text-anchor="middle">&lt;&lt;control&gt;&gt;</text>
+                <text class="uml-class-name" x="185" y="123" text-anchor="middle">GestorRevision</text>
+                <path class="uml-divider" d="M 45 132 H 325"></path>
+                <text class="uml-member" x="63" y="156">- eventoSeleccionado: EventoSismico</text>
+                <text class="uml-member" x="63" y="178">- sesionActual: Sesion</text>
+                <path class="uml-divider" d="M 45 194 H 325"></path>
+                <text class="uml-member" x="63" y="218">+ iniciarRevision(evento)</text>
+                <text class="uml-member" x="63" y="240">+ bloquearEventoSismico()</text>
+                <text class="uml-member" x="63" y="262">+ tomarAccion(decision)</text>
+                <text class="uml-box-foot" x="63" y="290" data-i18n="ppai.uml1">Coordina el caso de uso</text>
+              </g>
+
+              <!-- CLASE 2: EventoSismico -->
+              <g class="uml-box uml-entity-box">
+                <rect x="445" y="65" width="340" height="270" rx="10"></rect>
+                <path class="uml-box-heading" d="M 455 65 H 775 Q 785 65 785 75 V 117 H 445 V 75 Q 445 65 455 65"></path>
+                <text class="uml-stereotype" x="615" y="88" text-anchor="middle">&lt;&lt;entidad&gt;&gt;</text>
+                <text class="uml-class-name" x="615" y="108" text-anchor="middle">EventoSismico</text>
+                <path class="uml-divider" d="M 445 117 H 785"></path>
+                <text class="uml-member" x="463" y="142">- fechaHoraOcurrencia: DateTime</text>
+                <text class="uml-member" x="463" y="164">- magnitud: Float</text>
+                <text class="uml-member" x="463" y="186">- estadoActual: Estado</text>
+                <text class="uml-member" x="463" y="208">- cambioEstado: CambioEstado[]</text>
+                <path class="uml-divider" d="M 445 224 H 785"></path>
+                <text class="uml-member" x="463" y="248">+ revisar(analista: Empleado)</text>
+                <text class="uml-member" x="463" y="270">+ rechazar(analista: Empleado)</text>
+                <text class="uml-member" x="463" y="292">+ confirmar(analista: Empleado)</text>
+                <text class="uml-box-foot" x="463" y="320" data-i18n="ppai.uml2">Delega comportamiento en Estado</text>
+              </g>
+
+              <!-- CLASE 3: CambioEstado -->
+              <g class="uml-box uml-history-box">
+                <rect x="910" y="75" width="285" height="245" rx="10"></rect>
+                <path class="uml-box-heading" d="M 920 75 H 1185 Q 1195 75 1195 85 V 127 H 910 V 85 Q 910 75 920 75"></path>
+                <text class="uml-stereotype" x="1052" y="98" text-anchor="middle">&lt;&lt;entidad&gt;&gt;</text>
+                <text class="uml-class-name" x="1052" y="118" text-anchor="middle">CambioEstado</text>
+                <path class="uml-divider" d="M 910 127 H 1195"></path>
+                <text class="uml-member" x="928" y="152">- fechaHoraInicio: DateTime</text>
+                <text class="uml-member" x="928" y="174">- fechaHoraFin: DateTime</text>
+                <text class="uml-member" x="928" y="196">- estado: Estado</text>
+                <text class="uml-member" x="928" y="218">- responsable: Empleado</text>
+                <path class="uml-divider" d="M 910 234 H 1195"></path>
+                <text class="uml-member" x="928" y="258">+ esEstadoActual(): Boolean</text>
+                <text class="uml-member" x="928" y="280">+ setFechaHoraFin(fecha)</text>
+                <text class="uml-box-foot" x="928" y="306" data-i18n="ppai.uml3">Auditoría histórica 1..*</text>
+              </g>
+
+              <!-- CLASE 4: Estado (Abstracta) -->
+              <g class="uml-box uml-state-box">
+                <rect x="425" y="425" width="380" height="130" rx="10"></rect>
+                <path class="uml-box-heading" d="M 435 425 H 795 Q 805 425 805 435 V 473 H 425 V 435 Q 425 425 435 425"></path>
+                <text class="uml-stereotype" x="615" y="446" text-anchor="middle">&lt;&lt;abstract · Patrón State&gt;&gt;</text>
+                <text class="uml-class-name uml-italic" x="615" y="465" text-anchor="middle">Estado</text>
+                <path class="uml-divider" d="M 425 473 H 805"></path>
+                <text class="uml-member" x="445" y="497">+ revisar(evento, analista, cambios)</text>
+                <text class="uml-member" x="445" y="519">+ rechazar(evento, analista, cambios)</text>
+                <text class="uml-member" x="445" y="541">+ confirmar(evento, analista, cambios)</text>
+              </g>
+
+              <!-- ESTADOS CONCRETOS (5 subclases individuales) -->
+              <g class="uml-box uml-concrete-box">
+                <rect x="45" y="610" width="220" height="86" rx="8"></rect>
+                <path class="uml-box-heading" d="M 53 610 H 257 Q 265 610 265 618 V 644 H 45 V 618 Q 45 610 53 610"></path>
+                <text class="uml-class-name-sm" x="155" y="632" text-anchor="middle">Autodetectado</text>
+                <path class="uml-divider" d="M 45 644 H 265"></path>
+                <text class="uml-member" x="58" y="666">+ revisar(ev, emp, camb)</text>
+              </g>
+
+              <g class="uml-box uml-concrete-box">
+                <rect x="285" y="610" width="240" height="86" rx="8"></rect>
+                <path class="uml-box-heading" d="M 293 610 H 517 Q 525 610 525 618 V 644 H 285 V 618 Q 285 610 293 610"></path>
+                <text class="uml-class-name-sm" x="405" y="632" text-anchor="middle">BloqueadoEnRevision</text>
+                <path class="uml-divider" d="M 285 644 H 525"></path>
+                <text class="uml-member" x="298" y="664">+ rechazar(ev, emp, camb)</text>
+                <text class="uml-member" x="298" y="683">+ confirmar(ev, emp, camb)</text>
+              </g>
+
+              <g class="uml-box uml-concrete-box">
+                <rect x="545" y="610" width="210" height="86" rx="8"></rect>
+                <path class="uml-box-heading" d="M 553 610 H 747 Q 755 610 755 618 V 644 H 545 V 618 Q 545 610 553 610"></path>
+                <text class="uml-class-name-sm" x="650" y="632" text-anchor="middle">Confirmado</text>
+                <path class="uml-divider" d="M 545 644 H 755"></path>
+                <text class="uml-member" x="558" y="666">+ esConfirmado(): Bool</text>
+              </g>
+
+              <g class="uml-box uml-concrete-box">
+                <rect x="775" y="610" width="200" height="86" rx="8"></rect>
+                <path class="uml-box-heading" d="M 783 610 H 967 Q 975 610 975 618 V 644 H 775 V 618 Q 775 610 783 610"></path>
+                <text class="uml-class-name-sm" x="875" y="632" text-anchor="middle">Rechazado</text>
+                <path class="uml-divider" d="M 775 644 H 975"></path>
+                <text class="uml-member" x="788" y="666">+ esRechazado(): Bool</text>
+              </g>
+
+              <g class="uml-box uml-concrete-box">
+                <rect x="995" y="610" width="185" height="86" rx="8"></rect>
+                <path class="uml-box-heading" d="M 1003 610 H 1172 Q 1180 610 1180 618 V 644 H 995 V 618 Q 995 610 1003 610"></path>
+                <text class="uml-class-name-sm" x="1087" y="632" text-anchor="middle">Anulado</text>
+                <path class="uml-divider" d="M 995 644 H 1180"></path>
+                <text class="uml-member" x="1008" y="666">+ esAnulado(): Bool</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-note" data-i18n="ppai.classNote">El evento mantiene el estado vigente y su historial; el patrón State concentra las reglas para cada transición.</p>
+        </section>
+
+        <!-- VISTA 2: DIAGRAMA DE SECUENCIA -->
+        <section class="diagram-view" id="diagram-view-sequence" role="tabpanel" aria-labelledby="diagram-tab-sequence" hidden>
+          <div class="diagram-canvas" tabindex="0" data-i18n-aria-label="ppai.diagramScrollAria" aria-label="Diagrama desplazable horizontalmente">
+            <svg class="diagram-svg sequence-diagram-svg" viewBox="0 0 1240 720" role="img" aria-labelledby="sequence-svg-title sequence-svg-desc">
+              <title id="sequence-svg-title" data-i18n="ppai.sequenceSvgTitle">Secuencia de revisión de un evento sísmico</title>
+              <desc id="sequence-svg-desc" data-i18n="ppai.sequenceSvgDesc">El analista inicia la revisión, el gestor bloquea el evento, y el estado valida la decisión antes de registrar el cambio en el historial.</desc>
+              <defs>
+                <marker id="sequence-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 0 L 10 5 L 0 10 z" class="diagram-arrowhead"></path>
+                </marker>
+                <marker id="sequence-open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#806f87" stroke-width="1.8" stroke-linecap="round"></path>
+                </marker>
+              </defs>
+
+              <!-- PARTICIPANTES -->
+              <g class="sequence-participants">
+                <rect x="25" y="36" width="150" height="58" rx="8"></rect>
+                <rect x="245" y="36" width="190" height="58" rx="8"></rect>
+                <rect x="485" y="36" width="190" height="58" rx="8"></rect>
+                <rect x="745" y="36" width="170" height="58" rx="8"></rect>
+                <rect x="995" y="36" width="190" height="58" rx="8"></rect>
+
+                <text x="100" y="70" text-anchor="middle" data-i18n="ppai.actorAnalyst">:Analista</text>
+                <text x="340" y="70" text-anchor="middle">:GestorRevision</text>
+                <text x="580" y="70" text-anchor="middle">:EventoSismico</text>
+                <text x="830" y="70" text-anchor="middle">:Estado</text>
+                <text x="1090" y="70" text-anchor="middle">:CambioEstado</text>
+              </g>
+
+              <!-- LÍNEAS DE VIDA VERTICALES -->
+              <g class="sequence-lifelines">
+                <path d="M 100 94 V 665"></path>
+                <path d="M 340 94 V 665"></path>
+                <path d="M 580 94 V 665"></path>
+                <path d="M 830 94 V 665"></path>
+                <path d="M 1090 94 V 665"></path>
+              </g>
+
+              <!-- BARRAS DE ACTIVACIÓN -->
+              <g class="sequence-activations">
+                <rect x="334" y="140" width="12" height="250" rx="3"></rect>
+                <rect x="574" y="190" width="12" height="190" rx="3"></rect>
+                <rect x="824" y="240" width="12" height="65" rx="3"></rect>
+
+                <rect x="334" y="455" width="12" height="175" rx="3"></rect>
+                <rect x="574" y="500" width="12" height="120" rx="3"></rect>
+                <rect x="824" y="535" width="12" height="45" rx="3"></rect>
+              </g>
+
+              <!-- MENSAJES FASE 1: BLOQUEO -->
+              <g class="sequence-messages">
+                <path d="M 100 145 H 334" marker-end="url(#sequence-arrow)"></path>
+                <rect x="135" y="122" width="170" height="19" rx="4" class="svg-label-bg"></rect>
+                <text x="220" y="135" text-anchor="middle" data-i18n="ppai.seqStartReview">1: iniciarRevision(evento)</text>
+
+                <path d="M 346 195 H 574" marker-end="url(#sequence-arrow)"></path>
+                <rect x="372" y="172" width="176" height="19" rx="4" class="svg-label-bg"></rect>
+                <text x="460" y="185" text-anchor="middle">2: bloquearEventoSismico()</text>
+
+                <path d="M 586 245 H 824" marker-end="url(#sequence-arrow)"></path>
+                <rect x="635" y="222" width="140" height="19" rx="4" class="svg-label-bg"></rect>
+                <text x="705" y="235" text-anchor="middle">3: revisar(analista)</text>
+
+                <path class="sequence-return" d="M 824 295 H 586" marker-end="url(#sequence-open-arrow)"></path>
+                <rect x="632" y="273" width="146" height="18" rx="4" class="svg-label-bg"></rect>
+                <text x="705" y="285" text-anchor="middle" data-i18n="ppai.seqValidate">BloqueadoEnRevision</text>
+
+                <path d="M 586 355 H 1090" marker-end="url(#sequence-arrow)"></path>
+                <rect x="678" y="331" width="320" height="20" rx="4" class="svg-label-bg"></rect>
+                <text x="838" y="345" text-anchor="middle" data-i18n="ppai.seqRecord">4: new CambioEstado(estado, analista, inicio)</text>
+
+                <!-- FRAGMENTO ALT: DECISIÓN DEL ANALISTA -->
+                <rect class="sequence-alt" x="45" y="405" width="1145" height="235" rx="8"></rect>
+                <path class="sequence-alt-label" d="M 45 405 H 235 L 220 432 H 45 Z"></path>
+                <text class="sequence-alt-title" x="58" y="423" data-i18n="ppai.seqAlt">alt · decisión del analista</text>
+
+                <path d="M 100 462 H 334" marker-end="url(#sequence-arrow)"></path>
+                <rect x="130" y="439" width="180" height="19" rx="4" class="svg-label-bg"></rect>
+                <text x="220" y="452" text-anchor="middle" data-i18n="ppai.seqDecision">5: confirmar() / rechazar()</text>
+
+                <path d="M 346 505 H 574" marker-end="url(#sequence-arrow)"></path>
+                <rect x="378" y="482" width="164" height="19" rx="4" class="svg-label-bg"></rect>
+                <text x="460" y="495" text-anchor="middle" data-i18n="ppai.seqApplyDecision">6: tomarAccion(analista)</text>
+
+                <path d="M 586 542 H 824" marker-end="url(#sequence-arrow)"></path>
+                <rect x="622" y="519" width="166" height="19" rx="4" class="svg-label-bg"></rect>
+                <text x="705" y="532" text-anchor="middle" data-i18n="ppai.seqApplyState">7: ejecutarTransicion()</text>
+
+                <path d="M 586 605 H 1090" marker-end="url(#sequence-arrow)"></path>
+                <rect x="698" y="582" width="280" height="19" rx="4" class="svg-label-bg"></rect>
+                <text x="838" y="595" text-anchor="middle" data-i18n="ppai.seqCloseHistory">8: cerrarCambioEstado(fechaHoraFin)</text>
+              </g>
+
+              <text class="sequence-footnote" x="620" y="694" text-anchor="middle" data-i18n="ppai.seqAudit">Cada transición queda asociada al responsable y a su fecha y hora exacta.</text>
+            </svg>
+          </div>
+          <p class="diagram-note" data-i18n="ppai.sequenceNote">El flujo muestra el camino principal y la decisión final, con validación por estado y registro auditable.</p>
+        </section>
+      </div>
+    </dialog>
 
     <footer class="site-footer">
       <div class="container footer-inner">
@@ -537,7 +833,7 @@
         <div class="cv-toolbar no-print">
           <span data-i18n="cv.toolbar">CURRÍCULUM VITAE · UNA COLUMNA (APTO ATS / IA)</span>
           <div class="cv-toolbar-actions">
-            <button type="button" class="cv-action-btn primary" id="print-cv" data-i18n="cv.btnPrint">Guardar PDF / Imprimir</button>
+            <button type="button" class="cv-action-btn primary" id="print-cv" data-i18n="cv.btnPrint">Descargar PDF</button>
             <button type="button" class="cv-action-btn" id="close-cv" aria-label="Cerrar CV" data-i18n="cv.btnClose">Cerrar ✕</button>
           </div>
         </div>
@@ -638,7 +934,7 @@
     <script>
       let currentLang = "es";
       let currentStep = 0;
-      let simState = "auto"; // auto | review | rejected | confirmed
+      let simState = "auto";
 
       const i18n = {
         es: {
@@ -650,7 +946,7 @@
           "hero.eyebrow": "PORTFOLIO · CÓRDOBA, ARGENTINA",
           "hero.title": "Hola, soy<br><span>Pía.</span>",
           "hero.role": "Estudiante de Ingeniería en Sistemas de Información · Análisis Funcional",
-          "hero.desc": "Me especializo en relevar procesos, modelar requerimientos y diseñar soluciones centradas en el usuario. Combino herramientas de análisis funcional (BPMN, UML, casos de uso) con una sólida base técnica en desarrollo y automatización.",
+          "hero.desc": "Me enfoco en relevar procesos, modelar requerimientos y diseñar soluciones centradas en el usuario. Combino herramientas de análisis funcional (BPMN, UML, casos de uso) con una sólida base técnica en desarrollo y automatización.",
           "hero.ctaProjects": "Ver mis proyectos",
           "hero.ctaCv": "Ver mi CV",
           "card.kicker": "EN FORMACIÓN · 5.º AÑO",
@@ -676,16 +972,48 @@
           "proj.title": "Del análisis funcional<br>a la implementación.",
           "proj.intro": "Dos proyectos que muestran cómo modelo procesos, aplico patrones de diseño y construyo software funcional.",
           "ppai.tabUx": "UX & Empatía",
-          "ppai.tabUml": "Patrón State",
+          "ppai.tabUml": "Diagrama UML",
           "ppai.tabSim": "Simular Estados",
-          "ppai.personaRole": "USUARIO · ANALISTA DE SISMOS",
+          "ppai.personaRole": "USUARIO EJEMPLO (PERSONA) · ANALISTA DE SISMOS",
           "ppai.personaNeed": "“Necesito revisar alertas bajo presión sin duplicar revisiones y dejando trazabilidad de cada decisión.”",
           "ppai.j1": "Múltiples alertas simultáneas y presión por confirmar o descartar rápido.",
           "ppai.j2": "Bloqueo exclusivo del evento en revisión y lectura clara de sismogramas.",
           "ppai.j3": "Auditoría automática con fecha, hora, estado y analista responsable.",
-          "ppai.uml1": "Delega transiciones en estadoActual · Cumple SRP y OCP",
-          "ppai.uml2": "Cada estado encapsula sus propias transiciones válidas",
-          "ppai.uml3": "Registra fechaHoraInicio, fechaHoraFin y responsable",
+          "ppai.uml1": "Coordina el caso de uso",
+          "ppai.uml2": "Delega el comportamiento en Estado",
+          "ppai.uml3": "Registra el historial 1..*",
+          "ppai.uml4": "Transiciones válidas",
+          "ppai.uml5": "Estados concretos:",
+          "ppai.openDiagrams": "Ver diagramas en detalle",
+          "ppai.previewEventDetail": "Estado actual · Historial",
+          "ppai.previewStatePattern": "<<patrón State · SOLID>>",
+          "ppai.viewerKicker": "PPAI · RED SÍSMICA · UML 2.5",
+          "ppai.viewerTitle": "Modelo del sistema",
+          "ppai.viewerIntro": "Arquitectura orientada a objetos con patrón State y trazabilidad de estados.",
+          "ppai.closeDiagrams": "Cerrar ✕",
+          "ppai.closeAria": "Cerrar diagramas",
+          "ppai.classDiagram": "Diagrama de clases",
+          "ppai.sequenceDiagram": "Diagrama de secuencia",
+          "ppai.diagramTabsAria": "Diagramas PPAI",
+          "ppai.diagramScrollAria": "Diagrama desplazable horizontalmente",
+          "ppai.classSvgTitle": "Diagrama de clases del sistema de revisión sísmica",
+          "ppai.classSvgDesc": "GestorRevision coordina EventoSismico; cada evento conserva cambios de estado y delega las transiciones en Estado y sus subclases concretas.",
+          "ppai.sequenceSvgTitle": "Secuencia de revisión de un evento sísmico",
+          "ppai.sequenceSvgDesc": "El analista inicia la revisión, el gestor bloquea el evento, y el estado valida la decisión antes de registrar el cambio en el historial.",
+          "ppai.classRelCoordinates": "coordina",
+          "ppai.classRelState": "estadoActual",
+          "ppai.classNote": "El evento mantiene el estado vigente y su historial; el patrón State concentra las reglas para cada transición.",
+          "ppai.actorAnalyst": ":Analista",
+          "ppai.seqStartReview": "1: iniciarRevision(evento)",
+          "ppai.seqValidate": "BloqueadoEnRevision",
+          "ppai.seqRecord": "4: new CambioEstado(estado, analista, inicio)",
+          "ppai.seqCloseHistory": "8: cerrarCambioEstado(fechaHoraFin)",
+          "ppai.seqAlt": "alt · decisión del analista",
+          "ppai.seqDecision": "5: confirmar() / rechazar()",
+          "ppai.seqApplyDecision": "6: tomarAccion(analista)",
+          "ppai.seqApplyState": "7: ejecutarTransicion()",
+          "ppai.seqAudit": "Cada transición queda asociada al responsable y a su fecha y hora exacta.",
+          "ppai.sequenceNote": "El flujo muestra el camino principal y la decisión final, con validación por estado y registro auditable.",
           "ppai.simTitle": "MÁQUINA DE ESTADOS · EVENTO SÍSMICO #402",
           "ppai.simCurrLbl": "Estado actual:",
           "ppai.simBtnReview": "1. Iniciar revisión (Bloquear)",
@@ -777,7 +1105,7 @@
           "footer.copy": "Diseñado y construido con curiosidad.",
           "footer.top": "Volver arriba ↑",
           "cv.toolbar": "CURRÍCULUM VITAE · UNA COLUMNA (APTO ATS / IA)",
-          "cv.btnPrint": "Guardar PDF / Imprimir",
+          "cv.btnPrint": "Descargar PDF",
           "cv.btnClose": "Cerrar ✕",
           "cv.subtitle": "Estudiante de Ingeniería en Sistemas de Información · Análisis Funcional",
           "cv.secProfile": "Perfil",
@@ -825,7 +1153,7 @@
           "hero.eyebrow": "PORTFOLIO · CÓRDOBA, ARGENTINA",
           "hero.title": "Hi, I'm<br><span>Pía.</span>",
           "hero.role": "Information Systems Engineering Student · Functional Analysis",
-          "hero.desc": "I specialize in eliciting requirements, modeling business processes, and designing user-centered solutions. I combine functional analysis tools (BPMN, UML, use cases) with a solid technical foundation in software development and automation.",
+          "hero.desc": "I focus on eliciting requirements, modeling business processes, and designing user-centered solutions. I combine functional analysis tools (BPMN, UML, use cases) with a solid technical foundation in software development and automation.",
           "hero.ctaProjects": "View my projects",
           "hero.ctaCv": "View my resume",
           "card.kicker": "IN PROGRESS · 5TH YEAR",
@@ -851,16 +1179,48 @@
           "proj.title": "From functional analysis<br>to implementation.",
           "proj.intro": "Two projects showing how I model business processes, apply design patterns, and build working software.",
           "ppai.tabUx": "UX & Empathy",
-          "ppai.tabUml": "State Pattern",
+          "ppai.tabUml": "UML Diagram",
           "ppai.tabSim": "State Simulator",
-          "ppai.personaRole": "USER · SEISMIC ANALYST",
+          "ppai.personaRole": "EXAMPLE USER (PERSONA) · SEISMIC ANALYST",
           "ppai.personaNeed": "“I need to review alerts under pressure without duplicating reviews, ensuring full traceability for every decision.”",
           "ppai.j1": "Multiple simultaneous alerts and pressure to confirm or discard rapidly.",
           "ppai.j2": "Exclusive locking of the event under review and clear seismogram visualization.",
           "ppai.j3": "Automated audit trail recording timestamp, status, and responsible analyst.",
-          "ppai.uml1": "Delegates transitions to currentState · Satisfies SRP & OCP",
-          "ppai.uml2": "Each state encapsulates its own allowed transitions",
-          "ppai.uml3": "Logs startTime, endTime, and inspecting analyst",
+          "ppai.uml1": "Coordinates the use case",
+          "ppai.uml2": "Delegates behavior to Estado",
+          "ppai.uml3": "Records the 1..* history",
+          "ppai.uml4": "Valid transitions",
+          "ppai.uml5": "Concrete states:",
+          "ppai.openDiagrams": "Explore diagrams in detail",
+          "ppai.previewEventDetail": "Current state · History",
+          "ppai.previewStatePattern": "<<State pattern · SOLID>>",
+          "ppai.viewerKicker": "CAPSTONE · SEISMIC NETWORK · UML 2.5",
+          "ppai.viewerTitle": "System model",
+          "ppai.viewerIntro": "Object-oriented architecture with the State pattern and state auditability.",
+          "ppai.closeDiagrams": "Close ✕",
+          "ppai.closeAria": "Close diagrams",
+          "ppai.classDiagram": "Class diagram",
+          "ppai.sequenceDiagram": "Sequence diagram",
+          "ppai.diagramTabsAria": "Capstone diagrams",
+          "ppai.diagramScrollAria": "Diagram canvas; scroll horizontally to explore",
+          "ppai.classSvgTitle": "Class diagram of the seismic event review system",
+          "ppai.classSvgDesc": "GestorRevision coordinates EventoSismico; each event retains state changes and delegates transitions to Estado and its concrete subclasses.",
+          "ppai.sequenceSvgTitle": "Sequence for reviewing a seismic event",
+          "ppai.sequenceSvgDesc": "The analyst starts the review, the manager locks the event, and the state validates the decision before recording the change in history.",
+          "ppai.classRelCoordinates": "coordinates",
+          "ppai.classRelState": "currentState",
+          "ppai.classNote": "The event keeps its current state and history; the State pattern centralizes the rules for each transition.",
+          "ppai.actorAnalyst": ":Analyst",
+          "ppai.seqStartReview": "1: startReview(event)",
+          "ppai.seqValidate": "LockedInReview",
+          "ppai.seqRecord": "4: new StateChange(state, analyst, start)",
+          "ppai.seqCloseHistory": "8: closeStateChange(endTimestamp)",
+          "ppai.seqAlt": "alt · analyst decision",
+          "ppai.seqDecision": "5: confirm() / reject()",
+          "ppai.seqApplyDecision": "6: takeAction(analyst)",
+          "ppai.seqApplyState": "7: executeTransition()",
+          "ppai.seqAudit": "Each transition is associated with its responsible analyst and exact timestamp.",
+          "ppai.sequenceNote": "The flow shows the main path and final decision, including state validation and an auditable record.",
           "ppai.simTitle": "STATE MACHINE · SEISMIC EVENT #402",
           "ppai.simCurrLbl": "Current state:",
           "ppai.simBtnReview": "1. Start review (Lock)",
@@ -952,7 +1312,7 @@
           "footer.copy": "Designed and built with curiosity.",
           "footer.top": "Back to top ↑",
           "cv.toolbar": "CURRICULUM VITAE · SINGLE COLUMN (ATS / AI READY)",
-          "cv.btnPrint": "Save PDF / Print",
+          "cv.btnPrint": "Download PDF",
           "cv.btnClose": "Close ✕",
           "cv.subtitle": "Information Systems Engineering Student · Functional Analysis",
           "cv.secProfile": "Profile",
@@ -1018,10 +1378,10 @@
           },
           {
             tag: "FASE 04 · VALIDACIÓN & MEJORA CONTINUA",
-            title: "Probar escenarios, automatizar y medir resultados",
-            desc: "Valido flujos alternativos y excepciones, automatizo tareas operativas repetitivas y aplico gestión de servicios (ITSM / ITIL 4) para asegurar valor real al usuario.",
-            out: "Flujos alternativos · Automatización · Indicadores ITSM",
-            focus: "Eficiencia · Mejora continua"
+            title: "Probar escenarios y asegurar trazabilidad",
+            desc: "Valido flujos alternativos y excepciones, y verifico que cada cambio de estado quede registrado automáticamente con su responsable y fecha.",
+            out: "Flujos alternativos · Auditoría de cambios · Reglas de validación",
+            focus: "Trazabilidad · Consistencia"
           }
         ],
         en: [
@@ -1048,10 +1408,10 @@
           },
           {
             tag: "PHASE 04 · VALIDATION & CONTINUOUS IMPROVEMENT",
-            title: "Test scenarios, automate, and measure outcomes",
-            desc: "I verify alternative flows and exceptions, automate repetitive operational tasks, and apply IT service management (ITSM / ITIL 4) to deliver measurable user value.",
-            out: "Alternative flows · Automation · ITSM metrics",
-            focus: "Efficiency · Continuous improvement"
+            title: "Test scenarios and ensure traceability",
+            desc: "I validate alternative flows and exceptions, and verify that every state change is recorded automatically with its responsible analyst and timestamp.",
+            out: "Alternative flows · State-change audit · Validation rules",
+            focus: "Traceability · Consistency"
           }
         ]
       };
@@ -1091,7 +1451,6 @@
         document.getElementById("proc-focus").textContent = item.focus;
       }
 
-      // Simulador de Patrón State (PPAI Red Sísmica)
       const simPill = document.getElementById("sim-state-pill");
       const simLog = document.getElementById("sim-log");
       const btnReview = document.getElementById("sim-btn-review");
@@ -1134,7 +1493,6 @@
       btnConfirm?.addEventListener("click", () => updateStateSimulator("confirmed"));
       btnReset?.addEventListener("click", () => updateStateSimulator("auto"));
 
-      // Validador real de ISBN-13 (bilingüe)
       const isbnInput = document.getElementById("isbn-input");
       const isbnStatus = document.getElementById("isbn-status");
       function checkISBN(val) {
@@ -1179,6 +1537,10 @@
           const key = el.dataset.i18nHtml;
           if (dict[key]) el.innerHTML = dict[key];
         });
+        document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+          const key = el.dataset.i18nAriaLabel;
+          if (dict[key]) el.setAttribute("aria-label", dict[key]);
+        });
 
         const jsonCode = document.getElementById("skills-json-code");
         if (jsonCode) jsonCode.innerHTML = jsonSnippets[lang];
@@ -1193,7 +1555,6 @@
       });
       setLanguage("es");
 
-      // Luz interactiva + inclinación 3D en tarjeta del Hero
       const heroCard = document.querySelector(".hero-card");
       if (heroCard) {
         heroCard.addEventListener("pointermove", (e) => {
@@ -1213,7 +1574,6 @@
         });
       }
 
-      // Pestañas independientes dentro de cada tarjeta de proyecto
       document.querySelectorAll(".project-visual").forEach((visual) => {
         visual.querySelectorAll(".b-tab").forEach((tab) => {
           tab.addEventListener("click", () => {
@@ -1221,6 +1581,51 @@
             tab.classList.add("active");
             visual.querySelector(`#tab-${tab.dataset.tab}`).classList.add("active");
           });
+        });
+      });
+
+      const diagramDialog = document.getElementById("ppai-diagram-dialog");
+      document.getElementById("open-ppai-diagrams")?.addEventListener("click", () => {
+        diagramDialog.querySelectorAll(".diagram-canvas").forEach((canvas) => {
+          canvas.scrollLeft = 0;
+          canvas.scrollTop = 0;
+        });
+        diagramDialog.showModal();
+      });
+      document.getElementById("close-ppai-diagrams")?.addEventListener("click", () => diagramDialog.close());
+      diagramDialog?.addEventListener("click", (event) => {
+        if (event.target === diagramDialog) diagramDialog.close();
+      });
+
+      const diagramTabs = Array.from(document.querySelectorAll(".diagram-tab"));
+      const activateDiagramTab = (tab) => {
+        diagramTabs.forEach((item) => {
+          const isActive = item === tab;
+          item.classList.toggle("active", isActive);
+          item.setAttribute("aria-selected", String(isActive));
+          item.tabIndex = isActive ? 0 : -1;
+          const panel = document.getElementById(item.getAttribute("aria-controls"));
+          panel.hidden = !isActive;
+          if (isActive) {
+            const canvas = panel.querySelector(".diagram-canvas");
+            if (canvas) canvas.scrollLeft = 0;
+          }
+        });
+      };
+
+      diagramTabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateDiagramTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          let nextIndex;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % diagramTabs.length;
+          if (event.key === "ArrowLeft") nextIndex = (index - 1 + diagramTabs.length) % diagramTabs.length;
+          if (event.key === "Home") nextIndex = 0;
+          if (event.key === "End") nextIndex = diagramTabs.length - 1;
+          if (nextIndex !== undefined) {
+            event.preventDefault();
+            diagramTabs[nextIndex].focus();
+            activateDiagramTab(diagramTabs[nextIndex]);
+          }
         });
       });
 
@@ -1235,7 +1640,6 @@
         });
       }
 
-      // Alternar vista tarjetas / API JSON en Conocimientos
       const skillsGrid = document.querySelector(".skills-grid");
       const skillsJson = document.getElementById("skills-json");
       document.querySelectorAll(".toggle-opt").forEach((btn) => {
@@ -1248,16 +1652,167 @@
         });
       });
 
-      // Modal de CV
+      const mailUser = "mariapiaittig";
+      const mailDomain = "gmail.com";
+      const fullEmail = `${mailUser}@${mailDomain}`;
+
+      document.querySelectorAll("[data-mail-link]").forEach((link) => {
+        link.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(fullEmail)}`;
+      });
+
+      const cvEmailEl = document.getElementById("cv-email");
+      if (cvEmailEl) cvEmailEl.textContent = fullEmail;
+
       const cvModal = document.getElementById("cv-modal");
       document.getElementById("open-cv")?.addEventListener("click", () => cvModal.showModal());
       document.getElementById("close-cv")?.addEventListener("click", () => cvModal.close());
-      document.getElementById("print-cv")?.addEventListener("click", () => window.print());
+      const printButton = document.getElementById("print-cv");
+
+      printButton?.addEventListener("click", async () => {
+        if (!window.jspdf?.jsPDF) {
+          alert("No se pudo cargar el generador de PDF. Revisá tu conexión e intentá nuevamente.");
+          return;
+        }
+
+        printButton.disabled = true;
+        printButton.textContent = "Generando PDF...";
+
+        try {
+          await document.fonts?.ready;
+
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({
+            orientation: "portrait",
+            unit: "mm",
+            format: "a4",
+            compress: true
+          });
+          pdf.setProperties({ title: "María Pía Ittig - Currículum Vitae", author: "María Pía Ittig" });
+
+          const margin = 12;
+          const contentWidth = 186;
+          let y = 12;
+          let bodyFont = 8.2;
+          let lineHeight = 3.05;
+
+          pdf.setTextColor("#260d38");
+          pdf.setFont("helvetica", "bold");
+          pdf.setFontSize(18);
+          pdf.text("María Pía Ittig", margin, y);
+          y += 6;
+
+          pdf.setFont("helvetica", "normal");
+          pdf.setTextColor("#c8286b");
+          pdf.setFontSize(9);
+          pdf.text("Estudiante de Ingeniería en Sistemas de Información · Análisis Funcional", margin, y);
+          y += 4.5;
+
+          pdf.setTextColor("#492f4d");
+          pdf.setFontSize(8);
+          pdf.text(`Córdoba, Argentina | ${fullEmail}`, margin, y);
+          y += 4;
+          pdf.text("linkedin.com/in/maríapíaittig | github.com/piaa98", margin, y);
+          y += 6;
+
+          pdf.setDrawColor("#260d38");
+          pdf.setLineWidth(0.35);
+          pdf.line(margin, y, 198, y);
+          y += 5;
+
+          const blocks = cvModal.querySelectorAll(".cv-body .cv-block");
+          for (const block of blocks) {
+            if (y > 278) break;
+
+            const heading = block.querySelector("h3");
+            if (heading) {
+              pdf.setTextColor("#5e0e5e");
+              pdf.setFont("helvetica", "bold");
+              pdf.setFontSize(9.2);
+              pdf.text(heading.textContent.trim().toUpperCase(), margin, y);
+              y += 1.5;
+              pdf.setDrawColor("#9f94a5");
+              pdf.setLineWidth(0.15);
+              pdf.line(margin, y, 198, y);
+              y += 3.1;
+            }
+
+            pdf.setTextColor("#492f4d");
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(bodyFont);
+
+            const directElements = Array.from(block.children).filter((element) => !element.matches("h3"));
+            for (const element of directElements) {
+              if (element.matches("ul")) {
+                for (const li of element.querySelectorAll(":scope > li")) {
+                  const lines = pdf.splitTextToSize(li.innerText.trim(), contentWidth - 6);
+                  pdf.setFillColor("#c8286b");
+                  pdf.circle(margin + 1.2, y - 0.9, 0.45, "F");
+                  pdf.text(lines, margin + 4.5, y);
+                  y += (lines.length * lineHeight) + 0.8;
+                }
+              } else if (element.matches("p")) {
+                const lines = pdf.splitTextToSize(element.innerText.trim(), contentWidth);
+                if (element.matches(".cv-goal")) {
+                  pdf.setFont("helvetica", "bold");
+                  pdf.setTextColor("#260d38");
+                }
+                pdf.text(lines, margin, y);
+                pdf.setFont("helvetica", "normal");
+                pdf.setTextColor("#492f4d");
+                y += (lines.length * lineHeight) + 1;
+              } else if (element.matches(".cv-item")) {
+                const title = element.querySelector(".cv-item-title");
+                if (title) {
+                  pdf.setFont("helvetica", "bold");
+                  pdf.setFontSize(bodyFont);
+                  const titleLines = pdf.splitTextToSize(title.innerText.trim(), contentWidth);
+                  pdf.text(titleLines, margin, y);
+                  y += (titleLines.length * lineHeight) + 0.5;
+                  pdf.setFont("helvetica", "normal");
+                }
+
+                const sub = element.querySelector(".cv-item-sub");
+                if (sub) {
+                  pdf.setTextColor("#5e0e5e");
+                  pdf.setFont("helvetica", "normal");
+                  const subLines = pdf.splitTextToSize(sub.innerText.trim(), contentWidth);
+                  pdf.text(subLines, margin, y);
+                  y += (subLines.length * lineHeight) + 0.5;
+                  pdf.setTextColor("#492f4d");
+                }
+
+                for (const li of element.querySelectorAll(":scope > ul > li")) {
+                  const lines = pdf.splitTextToSize(li.innerText.trim(), contentWidth - 6);
+                  pdf.setFillColor("#c8286b");
+                  pdf.circle(margin + 1.2, y - 0.9, 0.45, "F");
+                  pdf.text(lines, margin + 4.5, y);
+                  y += (lines.length * lineHeight) + 0.8;
+                }
+
+                for (const paragraph of element.querySelectorAll(":scope > p:not(.cv-item-title):not(.cv-item-sub)")) {
+                  const lines = pdf.splitTextToSize(paragraph.innerText.trim(), contentWidth);
+                  pdf.text(lines, margin, y);
+                  y += (lines.length * lineHeight) + 0.8;
+                }
+                y += 0.5;
+              }
+            }
+            y += 1;
+          }
+
+          pdf.save("Maria-Pia-Ittig-CV.pdf");
+        } catch (error) {
+          console.error("Error generando el CV en PDF:", error);
+          alert("No se pudo generar el PDF. Intentá nuevamente.");
+        } finally {
+          printButton.disabled = false;
+          printButton.textContent = currentLang === "en" ? "Download PDF" : "Descargar PDF";
+        }
+      });
       cvModal?.addEventListener("click", (e) => {
         if (e.target === cvModal) cvModal.close();
       });
 
-      // Explorador interactivo de Metodología
       document.querySelectorAll(".proc-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".proc-btn").forEach((b) => b.classList.remove("active"));
@@ -1266,7 +1821,6 @@
         });
       });
 
-      // Barra de progreso de lectura + Menú activo
       const progressBar = document.getElementById("scroll-progress");
       const sections = document.querySelectorAll("main section[id]");
       const navLinks = document.querySelectorAll(".nav-links a");
@@ -1287,18 +1841,6 @@
         });
       }, { passive: true });
 
-      // Enlace de correo y copiar al portapapeles sin exponer el mail en los botones
-      const mailUser = "mariapiaittig";
-      const mailDomain = "gmail.com";
-      const fullEmail = `${mailUser}@${mailDomain}`;
-
-      document.querySelectorAll("[data-mail-link]").forEach((link) => {
-        link.href = `mailto:${fullEmail}`;
-      });
-
-      const cvEmailEl = document.getElementById("cv-email");
-      if (cvEmailEl) cvEmailEl.textContent = fullEmail;
-
       const copyBtn = document.getElementById("copy-email");
       const toast = document.getElementById("copy-toast");
       copyBtn?.addEventListener("click", async () => {
@@ -1307,7 +1849,6 @@
         setTimeout(() => toast.classList.remove("show"), 2500);
       });
 
-      // Aparición suave al scrollear
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) e.target.classList.add("visible");
