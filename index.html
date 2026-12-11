@@ -107,8 +107,8 @@
           <div class="process-tabs" role="tablist" aria-label="Etapas de trabajo">
             <button type="button" class="proc-btn active" data-step="0" data-i18n="proc.tab0">01 · Relevamiento & UX</button>
             <button type="button" class="proc-btn" data-step="1" data-i18n="proc.tab1">02 · Modelado & Reglas</button>
-            <button type="button" class="proc-btn" data-step="2" data-i18n="proc.tab2">03 · Diseño & Patrones</button>
-            <button type="button" class="proc-btn" data-step="3" data-i18n="proc.tab3">04 · Validación & Mejora</button>
+            <button type="button" class="proc-btn" data-step="2" data-i18n="proc.tab2">03 · Diseño y código</button>
+            <button type="button" class="proc-btn" data-step="3" data-i18n="proc.tab3">04 · Pruebas y entrega</button>
           </div>
           <div class="process-card" id="process-display">
             <div class="proc-main">
@@ -964,8 +964,8 @@
           "proc.heading": "Cómo transformo una necesidad en una solución",
           "proc.tab0": "01 · Relevamiento & UX",
           "proc.tab1": "02 · Modelado & Reglas",
-          "proc.tab2": "03 · Diseño & Patrones",
-          "proc.tab3": "04 · Validación & Mejora",
+          "proc.tab2": "03 · Diseño y código",
+          "proc.tab3": "04 · Pruebas y entrega",
           "proc.lblOut": "ENTREGABLES TÍPICOS",
           "proc.lblFocus": "ENFOQUE",
           "proj.eyebrow": "02 / TRABAJO SELECCIONADO",
@@ -1171,8 +1171,8 @@
           "proc.heading": "How I turn a business need into a solution",
           "proc.tab0": "01 · Discovery & UX",
           "proc.tab1": "02 · Modeling & Rules",
-          "proc.tab2": "03 · Design & Patterns",
-          "proc.tab3": "04 · Validation & Flow",
+          "proc.tab2": "03 · Design & Code",
+          "proc.tab3": "04 · Testing & Delivery",
           "proc.lblOut": "TYPICAL DELIVERABLES",
           "proc.lblFocus": "FOCUS",
           "proj.eyebrow": "02 / SELECTED WORK",
@@ -1370,18 +1370,18 @@
             focus: "Consistencia · Calidad de datos"
           },
           {
-            tag: "FASE 03 · DISEÑO ORIENTADO A OBJETOS",
-            title: "Aplicar patrones y arquitecturas desacopladas",
-            desc: "Separo responsabilidades con principios SOLID y patrones de diseño (como State o arquitectura en capas) para que cada módulo sea fácil de mantener y escalar.",
-            out: "Diagramas de secuencia · Patrones · Contratos de API",
-            focus: "Desacoplamiento · Escalabilidad"
+            tag: "FASE 03 · DISEÑO E IMPLEMENTACIÓN",
+            title: "Diseñar y programar soluciones mantenibles",
+            desc: "Llevo el diseño a código: implemento funcionalidades y reglas de negocio, organizo responsabilidades con principios SOLID y patrones de diseño (como State), y conecto las capas de la aplicación para construir soluciones fáciles de mantener.",
+            out: "Código funcional · Reglas de negocio · Patrones y arquitectura",
+            focus: "Mantenibilidad · Desacoplamiento · Calidad"
           },
           {
-            tag: "FASE 04 · VALIDACIÓN & MEJORA CONTINUA",
-            title: "Probar escenarios y asegurar trazabilidad",
-            desc: "Valido flujos alternativos y excepciones, y verifico que cada cambio de estado quede registrado automáticamente con su responsable y fecha.",
-            out: "Flujos alternativos · Auditoría de cambios · Reglas de validación",
-            focus: "Trazabilidad · Consistencia"
+            tag: "FASE 04 · PRUEBAS Y ENTREGA",
+            title: "Acompañar la validación de la solución",
+            desc: "Trabajo con el equipo y las personas usuarias para comprobar que la solución responda a los requerimientos acordados. Documento observaciones, doy seguimiento a los ajustes y colaboro en la preparación de la entrega.",
+            out: "Pruebas funcionales · Validación con usuarios · Seguimiento de ajustes",
+            focus: "Calidad · Comunicación · Alineación funcional"
           }
         ],
         en: [
@@ -1400,18 +1400,18 @@
             focus: "Consistency · Data quality"
           },
           {
-            tag: "PHASE 03 · OBJECT-ORIENTED DESIGN",
-            title: "Apply design patterns and decoupled architectures",
-            desc: "I separate responsibilities using SOLID principles and design patterns (such as State or layered architecture) so every module remains easy to maintain and extend.",
-            out: "Sequence diagrams · Design patterns · API contracts",
-            focus: "Decoupling · Scalability"
+            tag: "PHASE 03 · DESIGN & IMPLEMENTATION",
+            title: "Design and code maintainable solutions",
+            desc: "I turn designs into working code: I implement features and business rules, organize responsibilities with SOLID principles and patterns such as State, and connect application layers to build maintainable solutions.",
+            out: "Working code · Business rules · Patterns & architecture",
+            focus: "Maintainability · Decoupling · Quality"
           },
           {
-            tag: "PHASE 04 · VALIDATION & CONTINUOUS IMPROVEMENT",
-            title: "Test scenarios and ensure traceability",
-            desc: "I validate alternative flows and exceptions, and verify that every state change is recorded automatically with its responsible analyst and timestamp.",
-            out: "Alternative flows · State-change audit · Validation rules",
-            focus: "Traceability · Consistency"
+            tag: "PHASE 04 · TESTING & DELIVERY",
+            title: "Support solution validation",
+            desc: "I work with the team and users to check that the solution meets the agreed requirements. I document feedback, follow up on adjustments, and help prepare the handoff.",
+            out: "Functional testing · User validation · Follow-up on adjustments",
+            focus: "Quality · Communication · Functional alignment"
           }
         ]
       };
